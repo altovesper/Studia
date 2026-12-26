@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
+
+/* Alat tulis di meja belajar: tinta biru tua, pulpen biru, stabilo, kertas putih. */
+@theme {
+  --color-ink: #17223b;
+  --color-navy: #17223b;
+  --color-pen: #2347c5;
+  --color-tint: #e9eefb;
+  --color-marker: #ffe04a;
+  --color-marker-soft: #fff3b5;
+  --color-paper: #f2f5fa;
+  --color-sheet: #ffffff;
+  --color-line: #d5dce8;
+  --color-muted: #515d76;
+  --color-leaf: #176b3f;
+  --color-leaf-soft: #dcf6e3;
+  --color-brick: #b3263f;
+  --color-brick-soft: #ffe3e8;
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  body { background: var(--color-sheet); color: var(--color-ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.55; }
+  :focus-visible { outline: 3px solid var(--color-pen); outline-offset: 2px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 8px 18px; font-size: 16px; font-weight: 650; line-height: 1.25; text-align: center;
+    border: 1.5px solid transparent; border-radius: 8px; cursor: pointer; text-decoration: none;
+    transition: background-color .12s, border-color .12s;
+  }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary { background: var(--color-pen); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #19379f; }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover { background: #2c3a5c; }
+  .btn-outline { border-color: #8d99b1; background: #fff; color: var(--color-ink); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--color-ink); background: var(--color-tint); }
+  .btn-ghost { color: var(--color-pen); }
+  .btn-ghost:hover:not(:disabled) { background: var(--color-tint); }
+  .btn-danger { color: var(--color-brick); border-color: var(--color-brick); background: #fff; }
+  .btn-danger:hover:not(:disabled) { background: var(--color-brick-soft); }
+
+  .card { border: 1px solid var(--color-line); background: #fff; border-radius: 12px; }
+  .note { background: var(--color-marker-soft); border-radius: 8px; padding: 16px 20px; }
+  .label { font-size: 16px; font-weight: 700; }
+  .field { min-height: 46px; padding: 8px 12px; background: #fff; color: var(--color-ink); border: 1.5px solid #8d99b1; border-radius: 8px; font-size: 16px; }
+  .field option { background: #fff; color: var(--color-ink); }
+  .link { color: var(--color-pen); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* sapuan stabilo: dipakai hanya untuk kunci jawaban, bab selesai, dan kalimat kunci */
+  .swipe {
+    background: linear-gradient(var(--swipe, var(--color-marker)), var(--swipe, var(--color-marker))) 0 60% / 100% 92% no-repeat;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: .06em .22em; margin-inline: -.22em; border-radius: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-in { animation: swipe 420ms cubic-bezier(.3, 0, .2, 1) both; }
+  @keyframes swipe { from { background-size: 0 92%; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
+}
